@@ -5,6 +5,8 @@ Deterministic local simulation of an agent that books a room by operation id, ro
 
 ## Practice · Práctica
 
+[Claude Certified Architect en español, ¿cuándo debe parar un agente de reservas?](https://certifiedfast.app/guias/claude-certified-architect/?utm_source=github&utm_medium=post10)
+
 [Practice Claude Certified Architect in English](https://certifiedfast.app/examen/ccar-f/en/?utm_source=github&utm_medium=post10) · [Practicar en español](https://certifiedfast.app/examen/ccar-f/?utm_source=github&utm_medium=post10)
 
 ## Comandos

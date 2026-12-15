@@ -5,6 +5,8 @@ Local model of a storage account creation in one resource group. It has one role
 
 ## Practice · Práctica
 
+[Laboratorio AZ-104 en español · Cómo distinguir un bloqueo de RBAC y Azure Policy](https://certifiedfast.app/guias/az-104-rbac-azure-policy/?utm_source=github&utm_medium=post03)
+
 [Practice Azure Administrator in English](https://certifiedfast.app/examen/az-104/en/?utm_source=github&utm_medium=post03) · [Practicar en español](https://certifiedfast.app/examen/az-104/?utm_source=github&utm_medium=post03)
 
 ## Comandos

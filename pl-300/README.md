@@ -5,6 +5,8 @@ Two small CSV files show how a left outer join from sales to returns duplicates 
 
 ## Practice · Práctica
 
+[PL-300 · Por qué cambia el total de ventas en Power BI al combinar devoluciones](https://certifiedfast.app/guias/pl-300-ventas-devoluciones/?utm_source=github&utm_medium=post08)
+
 [Practice Power BI in English](https://certifiedfast.app/examen/pl-300/en/?utm_source=github&utm_medium=post08) · [Practicar en español](https://certifiedfast.app/examen/pl-300/?utm_source=github&utm_medium=post08)
 
 ## Comandos

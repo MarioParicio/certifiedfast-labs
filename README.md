@@ -28,7 +28,11 @@ node --test gh-300/solution/total.test.mjs az-104/lab.test.mjs pl-300/reconcile.
 
 Para abrir un solo ejercicio entra en su carpeta y sigue el README. Antes de ejecutar cada prueba, cambia una condición y escribe qué resultado esperas. Si el resultado te sorprende, compara las entradas con el contrato del ejercicio.
 
-Material didáctico independiente de CertifiedFast. Estos casos ficticios se generaron con IA y se probaron localmente. Los modelos simplificados sirven para razonar sobre decisiones concretas. Para conocer las condiciones de cada servicio y el contenido de cada examen consulta al proveedor.
+Material didáctico independiente de CertifiedFast. Los ejemplos se probaron en local con datos ficticios. Los modelos simplificados sirven para razonar sobre decisiones concretas. Para conocer las condiciones de cada servicio y el contenido de cada examen consulta al proveedor.
+
+## Si todavía estás eligiendo examen
+
+Consulta [el mapa de certificaciones de Power Platform por perfil](https://certifiedfast.app/guias/certificaciones-power-platform/?utm_source=github&utm_medium=post01) o [el comprobador de requisitos de AB-100](https://certifiedfast.app/guias/ab-100-requisitos/?utm_source=github&utm_medium=post04) antes de planificar el estudio.
 
 ## Referencias
 

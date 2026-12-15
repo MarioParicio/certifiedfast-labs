@@ -5,6 +5,8 @@ Regression challenge. `total.mjs` bills each line once and ignores `qty` on purp
 
 ## Practice · Práctica
 
+[Cómo preparar GH-300 con GitHub Copilot y una prueba que falla](https://certifiedfast.app/guias/gh-300-github-copilot/?utm_source=github&utm_medium=post02)
+
 [Practice GitHub Copilot in English](https://certifiedfast.app/examen/gh-300/en/?utm_source=github&utm_medium=post02) · [Practicar en español](https://certifiedfast.app/examen/gh-300/?utm_source=github&utm_medium=post02)
 
 ## Comandos

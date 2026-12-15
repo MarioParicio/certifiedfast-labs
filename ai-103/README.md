@@ -5,6 +5,8 @@
 
 ## Practice · Práctica
 
+[¿Cómo preparar AI-103 validando tres facturas extraídas con dos errores?](https://certifiedfast.app/guias/ai-103-facturas/?utm_source=github&utm_medium=post09)
+
 [Practice Azure AI in English](https://certifiedfast.app/examen/ai-103/en/?utm_source=github&utm_medium=post09) · [Practicar en español](https://certifiedfast.app/examen/ai-103/?utm_source=github&utm_medium=post09)
 
 ## Comandos
