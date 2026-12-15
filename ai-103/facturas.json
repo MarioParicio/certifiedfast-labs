@@ -1,0 +1,5 @@
+[
+  { "id": "F1", "currency": "EUR", "subtotalCents": 10000, "taxCents": 2100, "totalCents": 12100 },
+  { "id": "F2", "currency": "EUR", "subtotalCents": 10000, "taxCents": 2100, "totalCents": null },
+  { "id": "F3", "currency": "EUR", "subtotalCents": 10000, "taxCents": 2100, "totalCents": 12500 }
+]
