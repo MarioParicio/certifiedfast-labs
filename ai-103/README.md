@@ -3,6 +3,14 @@
 ## English summary
 `facturas.json` simulates fields already extracted from invoices. `validar` is a pure function that flags missing amounts and totals that do not match subtotal plus tax. All amounts are integer cents and euros only appear when formatting for display.
 
+### Validate extracted invoice amounts
+
+From the `ai-103` directory with Node.js 22 or newer, run `node --test check.test.mjs`.
+
+Trace F1, F2 and F3 through the validator. A missing total and a mismatched total need separate review paths. Change the total of F3 to 12100 in a separate fixture and check the result.
+
+[Study guide in English](https://certifiedfast.app/guias/en/ai-103-invoice-extraction/?utm_source=github&utm_medium=post09)
+
 ## Practice · Práctica
 
 [¿Cómo preparar AI-103 validando tres facturas extraídas con dos errores?](https://certifiedfast.app/guias/ai-103-facturas/?utm_source=github&utm_medium=post09)

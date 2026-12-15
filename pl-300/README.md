@@ -3,6 +3,14 @@
 ## English summary
 Two small CSV files show how a left outer join from sales to returns duplicates sale V1 because it has two returns. Summing `importe` after the join gives 340 instead of 240. The fix aggregates refunds per sale before relating them and then computes net amounts per product.
 
+### Find duplicate sales after a join
+
+From the `pl-300` directory with Node.js 22 or newer, run `node --test reconcile.test.mjs`.
+
+Predict the sums before opening the tests. The columns `venta`, `importe` and `reembolso` mean sale ID, amount and refund. Returning multiple rows for V1 increases gross sales from 240 to 340. Aggregate by sale ID first to recover net sales of 195.
+
+[Study guide in English](https://certifiedfast.app/guias/en/pl-300-power-bi-duplicate-sales/?utm_source=github&utm_medium=post08)
+
 ## Practice · Práctica
 
 [PL-300 · Por qué cambia el total de ventas en Power BI al combinar devoluciones](https://certifiedfast.app/guias/pl-300-ventas-devoluciones/?utm_source=github&utm_medium=post08)

@@ -3,6 +3,14 @@
 ## English summary
 Local model of a storage account creation in one resource group. It has one role assignment, Reader or Contributor, and one deny policy that requires the tag `entorno=lab`. The role check runs before the policy check, in this simplified model. No cloud access or credentials are used.
 
+### Diagnose two Azure denials
+
+From the `az-104` directory with Node.js 22 or newer, run `node --test lab.test.mjs`.
+
+Change the role first. Then change the tag `entorno=lab`. Which change fixes `AuthorizationFailed` and which fixes `RequestDisallowedByPolicy`? The checks are a teaching model with one scope and one policy.
+
+[Study guide in English](https://certifiedfast.app/guias/en/az-104-azure-rbac-vs-azure-policy/?utm_source=github&utm_medium=post03)
+
 ## Practice · Práctica
 
 [Laboratorio AZ-104 en español · Cómo distinguir un bloqueo de RBAC y Azure Policy](https://certifiedfast.app/guias/az-104-rbac-azure-policy/?utm_source=github&utm_medium=post03)

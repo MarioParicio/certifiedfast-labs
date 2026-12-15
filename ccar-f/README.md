@@ -3,6 +3,14 @@
 ## English summary
 Deterministic local simulation of an agent that books a room by operation id, room and time slot. No real language model is involved. The agent asks for missing data, confirms complete requests and, after a timeout, checks the status by operation id and stops if the outcome is still unknown. The fake service runs the side effect at most once per key.
 
+### Stop a booking agent after a timeout
+
+From the `ccar-f` directory with Node.js 22 or newer, run `node --test agent.test.mjs`.
+
+Predict how many reservations are created after an ambiguous timeout. Inspect the counters for reservation and status calls separately. Compare the traces for missing input, known success and a result that is still unknown.
+
+[Study guide in English](https://certifiedfast.app/guias/en/claude-certified-architect-agent-simulation/?utm_source=github&utm_medium=post10)
+
 ## Practice · Práctica
 
 [Claude Certified Architect en español, ¿cuándo debe parar un agente de reservas?](https://certifiedfast.app/guias/claude-certified-architect/?utm_source=github&utm_medium=post10)

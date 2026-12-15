@@ -3,6 +3,14 @@
 ## English summary
 Regression challenge. `total.mjs` bills each line once and ignores `qty` on purpose. The shared contract in `contract.mjs` exposes the bug with one failing test. A fixed version lives in `solution/` and passes the same contract.
 
+### Debug a shopping cart with Copilot
+
+From the `gh-300` directory with Node.js 22 or newer, run `node --test total.test.mjs`.
+
+The starter has one deliberate failure. For two items at 350 cents each and one at 150, the correct total is 850. Find the missing multiplication. Run `node --test solution/total.test.mjs` to check the reference implementation.
+
+[Study guide in English](https://certifiedfast.app/guias/en/gh-300-github-copilot-lab/?utm_source=github&utm_medium=post02)
+
 ## Practice · Práctica
 
 [Cómo preparar GH-300 con GitHub Copilot y una prueba que falla](https://certifiedfast.app/guias/gh-300-github-copilot/?utm_source=github&utm_medium=post02)

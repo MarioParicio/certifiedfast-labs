@@ -1,20 +1,43 @@
 # CertifiedFast Labs
 
-**Five small, reproducible certification exercises.** Each lab runs locally with Node.js 22 or later. No account, packages, cloud resources, real invoices or AI service required. The READMEs include English summaries and instructions in Spanish.
+Ten local exercises for cloud, data, AI and GitHub certifications. Each one comes with synthetic data or fixtures, a short investigation and runnable tests. Use Node.js 22 or later. No account, dependencies or cloud resources required.
 
-Start with [the cart regression](gh-300/README.md). Predict the total before running the code. Why does one extra unit change nothing?
+[Study guides in English](https://certifiedfast.app/guias/en/) · [Guías en español](https://certifiedfast.app/guias/)
+
+## Try a lab
 
 ```sh
 git clone https://github.com/MarioParicio/certifiedfast-labs.git
 cd certifiedfast-labs
-node --test gh-300/total.test.mjs
+node --test ai-300/lab.test.mjs
 ```
 
-The starter intentionally fails one test. Find out why without editing the test or its expected value. Then compare your change with the reference implementation. The following command runs the five **solved** labs.
+Read the exercise, predict the outcome, then run the test. The codes identify the skill being practiced. The lab models are independent teaching examples, not certification exam items or replicas of the services.
+
+| Lab | Experiment |
+| --- | --- |
+| [GH-300 · Debug a shopping cart with Copilot](gh-300/README.md) | Turn a failing quantity test green. |
+| [AZ-104 · Diagnose two Azure denials](az-104/README.md) | Change a role, then change a tag. |
+| [PL-300 · Find duplicate sales after a join](pl-300/README.md) | Reconcile two small CSV files. |
+| [AI-103 · Validate extracted invoice amounts](ai-103/README.md) | Check the sum in integer cents. |
+| [CCAR-F · Stop a booking agent after a timeout](ccar-f/README.md) | Stop without duplicating a room booking. |
+| [AI-300 · When a more accurate classifier costs more](ai-300/README.md) | Change the price of an error and recalculate both thresholds. |
+| [AI-200 · Keep a queue replay from adding points twice](ai-200/README.md) | Trace a crash, a redelivery and a conflicting award. |
+| [DP-750 · Quarantine conflicting rows before a Delta MERGE](dp-750/README.md) | Reverse the batch order and check that inventory stays the same. |
+| [CCAR-F · Design two tools for ambiguous book requests](mcp-editions/README.md) | Separate a request for one edition from an explicit total across editions. |
+| [CCDV-F · Catch impossible dates in a structured response](ccdv-f/README.md) | Test a leap day, a reversed date range and a retry without evidence. |
+
+## Run all ten solutions
 
 ```sh
-node --test gh-300/solution/total.test.mjs az-104/lab.test.mjs pl-300/reconcile.test.mjs ai-103/check.test.mjs ccar-f/agent.test.mjs
+node --test gh-300/solution/total.test.mjs az-104/lab.test.mjs pl-300/reconcile.test.mjs ai-103/check.test.mjs ccar-f/agent.test.mjs ai-300/lab.test.mjs ai-200/lab.test.mjs dp-750/lab.test.mjs mcp-editions/lab.test.mjs ccdv-f/lab.test.mjs
 ```
+
+The GH-300 starter is a separate debugging exercise. Run `node --test gh-300/total.test.mjs` to reproduce its one intentional failure. The command above runs the reference solution.
+
+## Primera prueba en español
+
+Entra en una carpeta y lee las instrucciones del README antes de ejecutar el caso. La orden anterior comprueba los diez ejercicios resueltos. El fichero de partida de GH-300 incluye un fallo intencionado para aprender a localizarlo.
 
 ## Elige el caso que quieres resolver
 
@@ -25,6 +48,11 @@ node --test gh-300/solution/total.test.mjs az-104/lab.test.mjs pl-300/reconcile.
 | [PL-300 · Una venta aparece dos veces](pl-300/README.md) | Descarga [ventas](pl-300/ventas.csv) y [devoluciones](pl-300/devoluciones.csv). Reconcilia los totales por producto antes de crear la medida. | [Power BI](https://certifiedfast.app/examen/pl-300/?utm_source=github&utm_medium=post08) |
 | [AI-103 · Tres facturas](ai-103/README.md) | Separa un campo ausente de un importe incoherente con [datos sintéticos](ai-103/facturas.json). | [Aplicaciones y agentes de IA](https://certifiedfast.app/examen/ai-103/?utm_source=github&utm_medium=post09) |
 | [Claude Certified Architect · Reserva de sala](ccar-f/README.md) | El servicio tarda en responder. Comprueba qué sabe el agente antes de reintentar y cuántas reservas ha creado. | [Arquitectura de agentes](https://certifiedfast.app/examen/ccar-f/?utm_source=github&utm_medium=post10) |
+| [AI-300 · Comparar el coste de dos clasificadores](ai-300/README.md) | Compara la pérdida al cambiar el coste de un falso positivo. | [Resolver el caso](https://certifiedfast.app/guias/ai-300-precision-recall/?utm_source=github&utm_medium=post65) |
+| [AI-200 · Detectar una entrega repetida](ai-200/README.md) | Prueba un reinicio, un mensaje duplicado y un abono distinto. | [Resolver el caso](https://certifiedfast.app/guias/ai-200-idempotencia-colas/?utm_source=github&utm_medium=post66) |
+| [DP-750 · Limpiar un lote antes de MERGE](dp-750/README.md) | Invierte el lote y conserva en cuarentena los empates contradictorios. | [Resolver el caso](https://certifiedfast.app/guias/dp-750-delta-merge-duplicados/?utm_source=github&utm_medium=post69) |
+| [CCAR-F · Distinguir ediciones con herramientas para un agente](mcp-editions/README.md) | Cambia el orden de los libros y comprueba cuándo hay que preguntar. | [Resolver el caso](https://certifiedfast.app/guias/claude-mcp-diseno-herramientas/?utm_source=github&utm_medium=post71) |
+| [CCDV-F · Validar fechas extraídas de un correo](ccdv-f/README.md) | Contrasta el calendario y el orden de las fechas antes de aceptar la salida. | [Resolver el caso](https://certifiedfast.app/guias/claude-salidas-estructuradas-validacion/?utm_source=github&utm_medium=post72) |
 
 Para abrir un solo ejercicio entra en su carpeta y sigue el README. Antes de ejecutar cada prueba, cambia una condición y escribe qué resultado esperas. Si el resultado te sorprende, compara las entradas con el contrato del ejercicio.
 
