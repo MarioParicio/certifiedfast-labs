@@ -3,6 +3,10 @@
 ## English summary
 Local model of a storage account creation in one resource group. It has one role assignment, Reader or Contributor, and one deny policy that requires the tag `entorno=lab`. The role check runs before the policy check, in this simplified model. No cloud access or credentials are used.
 
+## Practice · Práctica
+
+[Practice Azure Administrator in English](https://certifiedfast.app/examen/az-104/en/?utm_source=github&utm_medium=post03) · [Practicar en español](https://certifiedfast.app/examen/az-104/?utm_source=github&utm_medium=post03)
+
 ## Comandos
 Ejecutar desde la carpeta `az-104`.
 

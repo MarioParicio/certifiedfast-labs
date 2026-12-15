@@ -3,6 +3,10 @@
 ## English summary
 Two small CSV files show how a left outer join from sales to returns duplicates sale V1 because it has two returns. Summing `importe` after the join gives 340 instead of 240. The fix aggregates refunds per sale before relating them and then computes net amounts per product.
 
+## Practice · Práctica
+
+[Practice Power BI in English](https://certifiedfast.app/examen/pl-300/en/?utm_source=github&utm_medium=post08) · [Practicar en español](https://certifiedfast.app/examen/pl-300/?utm_source=github&utm_medium=post08)
+
 ## Comandos
 Ejecutar desde la carpeta `pl-300`.
 

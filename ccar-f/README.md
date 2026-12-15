@@ -3,6 +3,10 @@
 ## English summary
 Deterministic local simulation of an agent that books a room by operation id, room and time slot. No real language model is involved. The agent asks for missing data, confirms complete requests and, after a timeout, checks the status by operation id and stops if the outcome is still unknown. The fake service runs the side effect at most once per key.
 
+## Practice · Práctica
+
+[Practice Claude Certified Architect in English](https://certifiedfast.app/examen/ccar-f/en/?utm_source=github&utm_medium=post10) · [Practicar en español](https://certifiedfast.app/examen/ccar-f/?utm_source=github&utm_medium=post10)
+
 ## Comandos
 Ejecutar desde la carpeta `ccar-f`.
 

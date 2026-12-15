@@ -3,6 +3,10 @@
 ## English summary
 `facturas.json` simulates fields already extracted from invoices. `validar` is a pure function that flags missing amounts and totals that do not match subtotal plus tax. All amounts are integer cents and euros only appear when formatting for display.
 
+## Practice · Práctica
+
+[Practice Azure AI in English](https://certifiedfast.app/examen/ai-103/en/?utm_source=github&utm_medium=post09) · [Practicar en español](https://certifiedfast.app/examen/ai-103/?utm_source=github&utm_medium=post09)
+
 ## Comandos
 Ejecutar desde la carpeta `ai-103`.
 

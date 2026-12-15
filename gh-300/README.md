@@ -3,6 +3,10 @@
 ## English summary
 Regression challenge. `total.mjs` bills each line once and ignores `qty` on purpose. The shared contract in `contract.mjs` exposes the bug with one failing test. A fixed version lives in `solution/` and passes the same contract.
 
+## Practice · Práctica
+
+[Practice GitHub Copilot in English](https://certifiedfast.app/examen/gh-300/en/?utm_source=github&utm_medium=post02) · [Practicar en español](https://certifiedfast.app/examen/gh-300/?utm_source=github&utm_medium=post02)
+
 ## Comandos
 Ejecutar desde la carpeta `gh-300`.
 
