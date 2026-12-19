@@ -77,7 +77,7 @@ const NONE = { allow: [], ask: [], deny: [] }
 const SPLIT_RULES = {
   allow: ['Edit(./src/**)', 'Bash(npm run *)'],
   ask: ['Bash(npm run migrate *)'],
-  deny: ['Read(./.env)', 'Read(./.env.*)', 'Bash(git push --force *)', 'Bash(git push -f *)'],
+  deny: ['Read(./.env)', 'Read(./.env.*)', 'Bash(git push --force *)', 'Bash(git push -f *)', 'Bash(git push * --force)'],
 }
 
 export const LAYERS = {
@@ -103,7 +103,7 @@ export const LAYERS = {
     permissions: {
       allow: [],
       ask: ['Bash(npm run migrate *)'],
-      deny: ['Read(//**/.env)', 'Read(//**/.env.*)', 'Bash(git push --force *)', 'Bash(git push -f *)'],
+      deny: ['Read(//**/.env)', 'Read(//**/.env.*)', 'Bash(git push --force *)', 'Bash(git push -f *)', 'Bash(git push * --force)'],
     },
     hooks: [],
     options: { allowManagedPermissionRulesOnly: true },

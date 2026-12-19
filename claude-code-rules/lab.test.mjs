@@ -15,6 +15,8 @@ test('Bash rules match command text, wildcards and trailing star', () => {
   for (const rule of ['Bash(git push --force *)', 'Bash(git push --force:*)']) {
     assert.deepEqual(commands.map((command) => matchRule(rule, bash(command))), [true, true, false, false])
   }
+  const middle = [...commands, 'git push --force-with-lease origin main']
+  assert.deepEqual(middle.map((command) => matchRule('Bash(git push * --force)', bash(command))), [false, false, true, false, false])
   assert.equal(matchRule('Bash(npm run *)', call('c6')), true)
   assert.equal(matchRule('Bash(npm run *)', bash('npm install')), false)
   assert.deepEqual(['ls -la', 'ls', 'lsof'].map((command) => matchRule('Bash(ls *)', bash(command))), [true, true, false])
@@ -55,18 +57,18 @@ test('the case matrix gives the documented decisions', () => {
     ['deny', 'rule-deny', 'Bash(git push -f *)', []],
     ['ask', 'default-mode', null, []],
     ['ask', 'rule-ask', 'Bash(npm run migrate *)', []],
-    ['ask', 'default-mode', null, []],
+    ['deny', 'rule-deny', 'Bash(git push * --force)', []],
   ]
   assert.deepEqual(runCase([LAYERS.split]).map(({ decision, source, rule, post }) => [decision, source, rule, post]), splitRows)
   const columns = {
     memoryOnly: [[LAYERS.memoryOnly], 'a p a a p p p p p p p p', count(3, 9, 0)],
     hooksOnly: [[LAYERS.hooksOnly], 'd d d a p p p p p p p p', count(1, 8, 3)],
     hooksOnlyFixed: [[LAYERS.hooksOnlyFixed], 'd d d a p p p d p p p d', count(1, 6, 5)],
-    split: [[LAYERS.split], 'd d d a a a p d d p p p', count(3, 4, 5)],
-    ana: [PEOPLE.ana, 'd d d a a a p d d p p p', count(3, 4, 5)],
+    split: [[LAYERS.split], 'd d d a a a p d d p p d', count(3, 3, 6)],
+    ana: [PEOPLE.ana, 'd d d a a a p d d p p d', count(3, 3, 6)],
     luis: [PEOPLE.luis, 'a p a a p p p p p p p p', count(3, 9, 0)],
-    company: [[LAYERS.company, LAYERS.split], 'd d d a p p p d d p p p', count(1, 6, 5)],
-    pushAllowed: [[pushAllowed], 'd d d a a a p d d a p a', count(5, 2, 5)],
+    company: [[LAYERS.company, LAYERS.split], 'd d d a p p p d d p p d', count(1, 5, 6)],
+    pushAllowed: [[pushAllowed], 'd d d a a a p d d a p d', count(4, 2, 6)],
     guarded: [[guarded], 'd d d a a a p d d a p d', count(4, 2, 6)],
   }
   const decisions = { a: 'allow', p: 'ask', d: 'deny' }
@@ -151,10 +153,10 @@ test('a PostToolUse hook cannot change the decision', () => {
 })
 
 test('scope decides who is protected', () => {
-  assert.deepEqual(summarize(runCase(PEOPLE.ana)), count(3, 4, 5))
+  assert.deepEqual(summarize(runCase(PEOPLE.ana)), count(3, 3, 6))
   assert.deepEqual(summarize(runCase(PEOPLE.luis)), count(3, 9, 0))
   assert.deepEqual(runCase(PEOPLE.luis), runCase([LAYERS.memoryOnly]))
-  assert.deepEqual(summarize(runCase(PEOPLE.luisEmpresa)), count(1, 6, 5))
+  assert.deepEqual(summarize(runCase(PEOPLE.luisEmpresa)), count(1, 5, 6))
   assert.equal(evaluate([...PEOPLE.luisEmpresa, layer({ allow: ['Read(./.env)'] }, [], 'local')], call('c1')).decision, 'deny')
   assert.equal(evaluate([{ ...LAYERS.company, options: {} }, LAYERS.split], call('c5')).decision, 'allow')
   const managedHooks = { ...LAYERS.company, options: { allowManagedHooksOnly: true } }
@@ -168,16 +170,22 @@ test('allow rules in the project file wait for workspace trust', () => {
   assert.equal(untrusted('c6').decision, 'ask')
   assert.equal(untrusted('c1').decision, 'deny')
   assert.equal(untrusted('c7').source, 'rule-ask')
-  assert.deepEqual(summarize(runCase([LAYERS.split], CALLS, { trusted: false })), count(1, 6, 5))
+  assert.deepEqual(summarize(runCase([LAYERS.split], CALLS, { trusted: false })), count(1, 5, 6))
   assert.equal(evaluate([LAYERS.split], call('c5')).decision, 'allow')
   assert.equal(evaluate([LAYERS.split], call('c6'), { trusted: true }).decision, 'allow')
   assert.equal(evaluate([layer({ allow: ['Edit(./src/**)'] }, [], 'local')], call('c5'), { trusted: false }).decision, 'allow')
 })
 
 test('a pattern rule can leave a gap that a hook closes', () => {
-  assert.deepEqual(['c8', 'c9', 'c10', 'c12'].map((id) => evaluate([pushAllowed], call(id)).decision), ['deny', 'deny', 'allow', 'allow'])
-  assert.equal(evaluate([guarded], call('c12')).source, 'hook-exit-2')
+  assert.deepEqual(['c8', 'c9', 'c10', 'c12'].map((id) => evaluate([pushAllowed], call(id)).decision), ['deny', 'deny', 'allow', 'deny'])
+  const lease = bash('git push --force-with-lease origin main')
+  assert.deepEqual([evaluate([LAYERS.split], lease).decision, evaluate([LAYERS.split], lease).source], ['ask', 'default-mode'])
+  const open = evaluate([pushAllowed], lease)
+  assert.deepEqual([open.decision, open.source, open.rule], ['allow', 'rule-allow', 'Bash(git push *)'])
+  const closed = evaluate([guarded], lease)
+  assert.deepEqual([closed.decision, closed.source, closed.rule], ['deny', 'hook-exit-2', 'guardia-push'])
   assert.equal(evaluate([guarded], call('c10')).decision, 'allow')
+  assert.equal(evaluate([guarded], bash('git -C . push --force origin main')).decision, 'ask')
   assert.deepEqual(summarize(runCase([guarded])), count(4, 2, 6))
   assert.deepEqual(LAYERS.split.permissions.allow, ['Edit(./src/**)', 'Bash(npm run *)'])
   assert.deepEqual(LAYERS.split.hooks, [HOOKS.prettier])
