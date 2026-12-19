@@ -30,7 +30,7 @@ The first command runs the tests; the second prints the case tables. No dependen
 1. In `memoryOnly`, all five rules are written in `CLAUDE.md`. What happens to c1, reading `.env`, and how many of the 12 calls are denied?
 2. In `split`, c7 `npm run migrate up` matches both `Bash(npm run *)` allow and `Bash(npm run migrate *)` ask. What happens to c7 and to c11, `npm run test && npm run migrate up`?
 3. In `hooksOnly`, `no-force-push` exits 1. What happens to c8, `git push --force origin main`, and what is in `notes`? What if the hook exits 2?
-4. Add `Bash(git push *)` to `split` allow rules. What happens to c10 and c12, `git push origin main --force`? What changes if `guardiaPush` is added as well?
+4. Add `Bash(git push *)` to `split` allow rules. What happens to c10 and to c12, `git push origin main --force`? And to `git push --force-with-lease origin main`, which is not one of the twelve calls? What changes if `guardiaPush` is added as well?
 
 ## Walkthrough
 
@@ -56,8 +56,8 @@ Layers represent managed, user, project and local configuration. Memory never en
 | c9 | ask | ask | deny | deny |
 | c10 | ask | ask | ask | ask |
 | c11 | ask | ask | ask | ask |
-| c12 | ask | ask | ask | ask |
-| **allow/ask/deny** | **3/9/0** | **1/8/3** | **3/4/5** | **1/6/5** |
+| c12 | ask | ask | deny | deny |
+| **allow/ask/deny** | **3/9/0** | **1/8/3** | **3/3/6** | **1/5/6** |
 
 *Company combines managed settings and `split`, but `allowManagedPermissionRulesOnly` excludes project permission rules. The project post-hook still applies because hooks are controlled separately.
 
@@ -65,8 +65,8 @@ Layers represent managed, user, project and local configuration. Memory never en
 
 1. c1 is `allow`; no calls are denied. Reading within the working directory is allowed in default mode and memory cannot change that. The totals are 3 allow, 9 ask and 0 deny.
 2. Both c7 and c11 are `ask`. Deny comes before ask and ask before allow, regardless of specificity. In c11 one matching subcommand is enough for ask.
-3. c8 is `ask` from default mode; `notes` is `['no-force-push salió con 1: error no bloqueante']`. Exit 2 instead gives `deny` from `hook-exit-2`.
-4. Both c10 and c12 are `allow`. The deny patterns match `--force` or `-f` only immediately after `git push`. With `guardiaPush`, c12 becomes `deny` and c10 remains `allow`.
+3. c8 is `ask` from default mode; `notes` is `['no-force-push salió con 1: error no bloqueante']`. Exit 2 instead gives `deny` from `hook-exit-2`. In Claude Code a `PreToolUse` hook also blocks with a JSON `deny` decision, and exit 1 blocks only if the hook sets `onFailure: "block"` (v2.1.295 or later); the lab's hooks have no such field.
+4. c10 is `allow` and c12 stays `deny`, because the rule `Bash(git push * --force)` still matches it: `*` can sit in the middle of a pattern. `git push --force-with-lease origin main` becomes `allow`, since no deny rule matches it. With `guardiaPush` it becomes `deny` from `hook-exit-2`, c10 remains `allow` and `git -C . push --force origin main` still only asks.
 
 ## Assignment
 
@@ -85,9 +85,9 @@ All 12 tests pass. The final summary reports 12 tests, 12 passing and 0 failing.
 - This is an educational model, not Claude Code. It calls no model, executes no commands, reads no files and launches no real hooks. Hooks are JavaScript functions returning simulated exit, stderr and decision data.
 - Only default mode is modeled, not `acceptEdits`, `plan`, `auto`, `dontAsk` or `bypassPermissions`.
 - Only `Read`, `Edit`, `Write` and `Bash` are modeled, not `Glob`, `Grep`, `WebFetch`, `Agent`, MCP tools or PowerShell.
-- Bash matching does not unwrap `timeout`, `nice` or variable assignments, or parse subshells, substitutions or redirects. Its read-only list is reduced; the product recognizes more, including read-only Git forms. Rules match the text Claude writes, not a security boundary: `git -C . push --force` and `bash -c '…'` can evade a pattern. The lab deliberately demonstrates this gap in c12 and the assignment.
+- Bash matching does not unwrap `timeout`, `nice` or variable assignments, or parse subshells, substitutions or redirects. Its read-only list is reduced; the product recognizes more, including read-only Git forms. Rules match the text Claude writes, not a security boundary: `git push --force-with-lease origin main`, `git -C . push --force` and `bash -c '…'` can evade a pattern. c12 is denied only because of the extra rule `Bash(git push * --force)`. The lab demonstrates the gap with the first of those commands, which is not one of the twelve calls, and in the assignment.
 - Path matching supports a minimal `./`, `//`, `*`, `**` grammar, not `~/`, single-slash anchored patterns, `!` negation or unanchored basename matching. It does not follow symlinks or normalize Windows paths.
-- A Read deny blocks Edit and Write on the same path. The lab does not model best-effort coverage for `Grep`, `Glob` and `@` mentions, or scripts opening files independently. An OS boundary needs a sandbox, which is not modeled here.
+- A Read deny blocks Edit and Write on the same path (Write needs Claude Code v2.1.228 or later; NotebookEdit is not covered). The lab does not model best-effort coverage for `Grep`, `Glob` and `@` mentions, or scripts opening files independently. An OS boundary needs a sandbox, which is not modeled here.
 - Hooks omit `if` filters, timeouts, `onFailure`, `updatedInput`, async hooks and HTTP, prompt and agent hooks. A real `PostToolUse` matcher `Edit|Write` does not fire when Bash rewrites a file either; the lab matches the tool name only.
 - The four scopes are `managed`, `user`, `project` and `local`. The lab omits single-value precedence, `--settings`, `managed-settings.d`, MDM delivery and managed `CLAUDE.md`. Trust affects only project allow rules.
 - All team, repository and person data are fictional.
