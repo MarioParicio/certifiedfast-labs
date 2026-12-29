@@ -1,6 +1,6 @@
 # CertifiedFast Labs
 
-Thirteen local exercises for cloud, data, AI and GitHub certifications. Each one comes with synthetic data or fixtures, a short investigation and runnable tests. Use Node.js 22 or later. No account, dependencies or cloud resources required.
+Fifteen local exercises for cloud, data, AI and GitHub certifications. Each one comes with synthetic data or fixtures, a short investigation and runnable tests. Use Node.js 22 or later. No account, dependencies or cloud resources required.
 
 [Study guides in English](https://certifiedfast.app/guias/en/) · [Guías en español](https://certifiedfast.app/guias/)
 
@@ -29,18 +29,20 @@ Read the exercise, predict the outcome, then run the test. The codes identify th
 | [CCDV-F · Pick a Claude model by cost per resolved ticket](ccdv-f-model-choice/README.md) | Halve what the validator catches and see which routing policy still meets the target. |
 | [CCAR-F · Put each Claude Code rule where it is enforced](claude-code-rules/README.md) | Move a rule from CLAUDE.md to a permission rule or a hook and count the calls it blocks. |
 | [CCAR-P · Prompt caching, batches or both](ccar-p-caching/README.md) | Shorten the deadline or lower the cache hit rate and recalculate the cheapest plan. |
+| [PL-300 · Find the DAX denominator that lost the date](pl-300-dax/README.md) | Select a day and see which share measure stops adding up to 100%. |
+| [AZ-104 · Try to recover a deleted blob from a replica](az-104-storage/README.md) | Compare six redundancy options against an outage and an accidental delete. |
 
-## Run all thirteen solutions
+## Run all fifteen solutions
 
 ```sh
-node --test gh-300/solution/total.test.mjs az-104/lab.test.mjs pl-300/reconcile.test.mjs ai-103/check.test.mjs ccar-f/agent.test.mjs ai-300/lab.test.mjs ai-200/lab.test.mjs dp-750/lab.test.mjs mcp-editions/lab.test.mjs ccdv-f/lab.test.mjs ccdv-f-model-choice/lab.test.mjs claude-code-rules/lab.test.mjs ccar-p-caching/lab.test.mjs
+node --test gh-300/solution/total.test.mjs az-104/lab.test.mjs pl-300/reconcile.test.mjs ai-103/check.test.mjs ccar-f/agent.test.mjs ai-300/lab.test.mjs ai-200/lab.test.mjs dp-750/lab.test.mjs mcp-editions/lab.test.mjs ccdv-f/lab.test.mjs ccdv-f-model-choice/lab.test.mjs claude-code-rules/lab.test.mjs ccar-p-caching/lab.test.mjs pl-300-dax/lab.test.mjs az-104-storage/lab.test.mjs
 ```
 
 The GH-300 starter is a separate debugging exercise. Run `node --test gh-300/total.test.mjs` to reproduce its one intentional failure. The command above runs the reference solution.
 
 ## Primera prueba en español
 
-Entra en una carpeta y lee las instrucciones del README antes de ejecutar el caso. La orden anterior comprueba los trece ejercicios resueltos. El fichero de partida de GH-300 incluye un fallo intencionado para aprender a localizarlo.
+Entra en una carpeta y lee las instrucciones del README antes de ejecutar el caso. La orden anterior comprueba los quince ejercicios resueltos. El fichero de partida de GH-300 incluye un fallo intencionado para aprender a localizarlo.
 
 ## Elige el caso que quieres resolver
 
@@ -59,6 +61,8 @@ Entra en una carpeta y lee las instrucciones del README antes de ejecutar el cas
 | [CCDV-F · Elegir modelo por coste por incidencia resuelta](ccdv-f-model-choice/README.md) | Reduce a la mitad lo que detecta la validación y comprueba qué política sigue cumpliendo el objetivo. | [Resolver el caso](https://certifiedfast.app/guias/claude-elegir-modelo-coste-por-tarea/?utm_source=github&utm_medium=post119) |
 | [CCAR-F · CLAUDE.md, permisos y hooks en Claude Code](claude-code-rules/README.md) | Pasa una norma de CLAUDE.md a una regla de permiso o a un hook y cuenta qué llamadas se bloquean. | [Resolver el caso](https://certifiedfast.app/guias/claude-code-claude-md-hooks-permisos/?utm_source=github&utm_medium=post118) |
 | [CCAR-P · Caché de prompts, lotes o las dos cosas](ccar-p-caching/README.md) | Acorta el plazo o baja el porcentaje de aciertos de caché y recalcula el plan más barato. | [Resolver el caso](https://certifiedfast.app/guias/claude-cache-de-prompts-o-lotes/?utm_source=github&utm_medium=post116) |
+| [PL-300 · El denominador de DAX que pierde la fecha](pl-300-dax/README.md) | Elige un día y mira qué medida de aportación deja de sumar 100 %. | [Resolver el caso](https://certifiedfast.app/guias/pl-300-calcular-porcentaje-dax/?utm_source=github&utm_medium=post43) |
+| [AZ-104 · Recuperar un blob borrado desde una réplica](az-104-storage/README.md) | Compara seis opciones de redundancia ante una caída y ante un borrado. | [Resolver el caso](https://certifiedfast.app/guias/az-104-lrs-zrs-grs-gzrs/?utm_source=github&utm_medium=post57) |
 
 Para abrir un solo ejercicio entra en su carpeta y sigue el README. Antes de ejecutar cada prueba, cambia una condición y escribe qué resultado esperas. Si el resultado te sorprende, compara las entradas con el contrato del ejercicio.
 
